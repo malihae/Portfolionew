@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-paper text-ash-900 font-body text-body dark:bg-ink dark:text-ash-100;
+}
+
+/* Visible focus ring everywhere — never suppressed */
+:focus-visible {
+  outline: 2px solid theme("colors.brass.DEFAULT");
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: theme("colors.brass.DEFAULT");
+  color: theme("colors.ink.DEFAULT");
+}
+
+.eyebrow {
+  @apply font-mono text-eyebrow uppercase text-brass-dark dark:text-brass-light;
+}
+
+.skip-link {
+  @apply absolute left-4 -top-16 z-50 rounded-md bg-brass px-4 py-2 text-ink font-medium transition-all focus:top-4;
+}
