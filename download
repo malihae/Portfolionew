@@ -1,0 +1,17 @@
+/** @type {import('next').NextConfig} */
+const REPO_NAME = "maliha-ehsan-portfolio"; // <-- must match lib/basePath.ts
+const isGithubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
+
+const nextConfig = {
+  reactStrictMode: true,
+  output: "export",          // static export — works for GitHub Pages, Vercel, Netlify, any static host
+  trailingSlash: true,        // required for correct routing on GitHub Pages
+  images: {
+    unoptimized: true,        // GitHub Pages has no image optimization server
+    formats: ["image/avif", "image/webp"],
+  },
+  basePath: isGithubPages ? `/${REPO_NAME}` : "",
+  assetPrefix: isGithubPages ? `/${REPO_NAME}/` : "",
+};
+
+export default nextConfig;
